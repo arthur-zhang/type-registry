@@ -1,4 +1,4 @@
-# Type Registry
+# Global Registry
 
 A thread-safe global type registration system for Rust that allows you to register types globally by their `TypeId` and retrieve them later. Perfect for implementing registries, factories, plugin systems, and dependency injection patterns.
 
@@ -21,7 +21,7 @@ Add this to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-type-registry = "0.1.0"
+global-registry = "0.1.0"
 ```
 
 ## 🚀 Quick Start
@@ -29,7 +29,7 @@ type-registry = "0.1.0"
 ### Basic Registration and Retrieval
 
 ```rust
-use type_registry::{TypeRegistry, register};
+use global_registry::{TypeRegistry, register};
 
 #[derive(Clone, Debug)]
 struct DatabaseConfig {
@@ -56,7 +56,7 @@ fn main() {
 ### Shared Ownership with Arc
 
 ```rust
-use type_registry::{register_arc, get};
+use global_registry::{register_arc, get};
 use std::sync::Arc;
 
 #[derive(Debug)]
@@ -86,7 +86,7 @@ fn main() {
 ### Factory Pattern
 
 ```rust
-use type_registry::{FactoryRegistry, Factory};
+use global_registry::{FactoryRegistry, Factory};
 
 trait DatabaseService {
     fn connect(&self) -> String;
@@ -154,7 +154,7 @@ Specialized registry for factory functions that create instances on demand.
 ### 1. Configuration Management
 
 ```rust
-use type_registry::{register, TypeRegistry};
+use global_registry::{register, TypeRegistry};
 
 #[derive(Clone, Debug)]
 struct AppConfig {
@@ -180,7 +180,7 @@ fn get_max_connections() -> usize {
 ### 2. Plugin System
 
 ```rust
-use type_registry::{register, TypeRegistry};
+use global_registry::{register, TypeRegistry};
 
 trait Plugin: Send + Sync {
     fn name(&self) -> &str;
@@ -217,7 +217,7 @@ fn send_notification(message: &str) {
 ### 3. Dependency Injection
 
 ```rust
-use type_registry::{register_arc, get};
+use global_registry::{register_arc, get};
 use std::sync::Arc;
 
 trait UserRepository: Send + Sync {
@@ -248,7 +248,7 @@ fn get_user_service() -> Arc<DatabaseUserRepository> {
 ### 4. Caching System
 
 ```rust
-use type_registry::{register_arc, get};
+use global_registry::{register_arc, get};
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
 
@@ -273,7 +273,7 @@ fn cache_get(key: &str) -> Option<String> {
 The registry is fully thread-safe and designed for concurrent access:
 
 ```rust
-use type_registry::{register, TypeRegistry};
+use global_registry::{register, TypeRegistry};
 use std::sync::Arc;
 use std::thread;
 
@@ -306,7 +306,7 @@ fn main() {
 The crate provides comprehensive error types:
 
 ```rust
-use type_registry::{RegistryError, register};
+use global_registry::{RegistryError, register};
 
 #[derive(Clone)]
 struct MyType;
@@ -325,7 +325,7 @@ match register!(MyType, MyType) {
 ### Custom Registry Instances
 
 ```rust
-use type_registry::TypeRegistry;
+use global_registry::TypeRegistry;
 
 // Create isolated registry instances for different contexts
 let user_registry = TypeRegistry::new();
@@ -339,7 +339,7 @@ system_registry.register(SystemConfig::default()).unwrap();
 ### Type Registration Patterns
 
 ```rust
-use type_registry::{register_arc, get};
+use global_registry::{register_arc, get};
 
 // Register different types
 register_arc!(String, "Hello, World!".to_string()).unwrap();

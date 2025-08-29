@@ -1,4 +1,4 @@
-//! # Type Registry
+//! # Global Registry
 //!
 //! A thread-safe global type registration system for Rust that allows you to:
 //! - Register types globally by their TypeId
@@ -8,7 +8,7 @@
 //! ## Quick Start
 //!
 //! ```rust
-//! use type_registry::{TypeRegistry, Registrable};
+//! use global_registry::{TypeRegistry, Registrable};
 //! 
 //! // Define a trait for your registered types
 //! trait Handler: Send + Sync {
@@ -24,7 +24,7 @@
 //! }
 //!
 //! // Register the type
-//! type_registry::register!(EmailHandler, EmailHandler);
+//! global_registry::register!(EmailHandler, EmailHandler);
 //!
 //! // Use the registry
 //! let result = TypeRegistry::global().get_cloned::<EmailHandler>().unwrap().handle("test");

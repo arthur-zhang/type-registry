@@ -1,6 +1,6 @@
 //! Plugin system example demonstrating concrete types and cloning
 
-use type_registry::{register, TypeRegistry};
+use global_registry::{register, TypeRegistry};
 
 // Define a trait that all plugins must implement
 trait Plugin: Send + Sync {

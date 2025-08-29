@@ -1,6 +1,6 @@
 //! Factory pattern example demonstrating the FactoryRegistry
 
-use type_registry::{FactoryRegistry, Factory};
+use global_registry::{FactoryRegistry, Factory};
 
 // Service trait
 trait DatabaseService: Send + Sync {

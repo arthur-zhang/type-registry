@@ -1,6 +1,6 @@
 //! Basic usage example demonstrating core functionality
 
-use type_registry::{TypeRegistry, RegistryError};
+use global_registry::{TypeRegistry, RegistryError};
 
 // A simple struct to register
 #[derive(Debug, Clone)]

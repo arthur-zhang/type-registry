@@ -1,11 +1,11 @@
 [package]
-name = "type-registry"
+name = "global-registry"
 version = "0.1.0"
 edition = "2024"
 authors = ["arthur-zhang"]
 description = "A global type registration system for Rust"
 license = "MIT OR Apache-2.0"
-repository = "https://github.com/yourusername/type-registry"
+repository = "https://github.com/arthur-zhang/global-registry"
 keywords = ["registry", "types", "global", "factory", "plugin"]
 categories = ["data-structures", "development-tools"]
 

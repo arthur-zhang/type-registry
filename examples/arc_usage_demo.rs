@@ -1,7 +1,7 @@
 //! Demonstration of the improved register_arc! macro
 //! Now takes raw values and creates Arc internally
 
-use type_registry::{register_arc, get, TypeRegistry};
+use global_registry::{register_arc, get, TypeRegistry};
 
 #[derive(Debug, Clone)]
 struct DatabaseConnection {
